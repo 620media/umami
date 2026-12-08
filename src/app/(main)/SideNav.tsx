@@ -73,6 +73,7 @@ export function SideNav(props: any) {
   return (
     <Column
       {...props}
+      className="side-nav-620"
       backgroundColor="surface"
       border
       borderRadius

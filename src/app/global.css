@@ -166,14 +166,15 @@ div.bg-surface.py-6 {
   min-height: unset !important;
 }
 
-/* Side nav: smaller type, tighter rows */
-body > .grid[class*='zen-grid'] > div:first-child { font-size: 13px; }
-body > .grid[class*='zen-grid'] > div:first-child .min-h-9,
-body > .grid[class*='zen-grid'] > div:first-child a div[class*='min-h'] {
-  min-height: 26px !important;
-}
-body > .grid[class*='zen-grid'] > div:first-child [class*='gap-2'] { gap: 0.2rem !important; }
-body > .grid[class*='zen-grid'] > div:first-child [class*='gap-1'] { gap: 0.1rem !important; }
+/* Side nav: smaller type, tighter rows. Hooks onto the class set in SideNav.tsx,
+   not its position in the page, so upstream layout changes cannot detach it. */
+.side-nav-620,
+.side-nav-620 a span { font-size: 13px; }
+.side-nav-620 a .min-h-9 { min-height: 25px !important; }
+.side-nav-620 a .min-h-9 > div { padding-block: 2px; }
+.side-nav-620 .gap-2.flex-col { gap: 0.2rem !important; }
+.side-nav-620 .gap-1.flex-col { gap: 0.1rem !important; margin-bottom: 0; }
+.side-nav-620 .gap-1.flex-col > .mt-2 { margin-top: 4px; }
 
 /* Change pill on metric tiles: small and inline */
 span.text-4xl + * { font-size: 11px !important; }
