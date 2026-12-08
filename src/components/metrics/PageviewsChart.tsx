@@ -33,7 +33,8 @@ export function PageviewsChart({ data, unit, minDate, maxDate, ...props }: Pagev
         {
           type: 'line',
           label: t(labels.visitors),
-          data: generateTimeSeries(data.sessions, minDate, maxDate, unit, dateLocale),
+          // 620: empty buckets dip to zero; the comparison lines below keep stopping at "now"
+          data: generateTimeSeries(data.sessions, minDate, maxDate, unit, dateLocale, 0),
           borderWidth: 2,
           tension: 0.35,
           pointRadius: 0,
@@ -47,7 +48,7 @@ export function PageviewsChart({ data, unit, minDate, maxDate, ...props }: Pagev
         {
           type: 'line',
           label: t(labels.views),
-          data: generateTimeSeries(data.pageviews, minDate, maxDate, unit, dateLocale),
+          data: generateTimeSeries(data.pageviews, minDate, maxDate, unit, dateLocale, 0),
           borderWidth: 2,
           tension: 0.35,
           pointRadius: 0,

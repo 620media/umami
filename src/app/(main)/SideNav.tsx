@@ -14,6 +14,7 @@ import { WebsiteNav } from '@/app/(main)/websites/[websiteId]/WebsiteNav';
 import { IconLabel } from '@/components/common/IconLabel';
 import Link from '@/components/common/Link';
 import { OverlayScrollArea } from '@/components/common/OverlayScrollArea';
+import styles from '@/components/common/OverlayScrollArea.module.css';
 import { useGlobalState, useMessages, useNavigation } from '@/components/hooks';
 import {
   Globe,
@@ -72,7 +73,7 @@ export function SideNav(props: any) {
   return (
     <Column
       {...props}
-      backgroundColor="surface-base"
+      backgroundColor="surface"
       border
       borderRadius
       padding="2"
@@ -115,19 +116,23 @@ export function SideNav(props: any) {
           <WebsiteSelect
             websiteId={websiteId}
             teamId={teamId}
+            includeTeams={!teamId}
             onChange={value => {
               if (value) {
                 router.push(renderUrl(`/websites/${value}`, false));
               }
             }}
             buttonProps={{
-              variant: 'outline',
               style: { width: '100%', justifyContent: 'flex-start' },
             }}
           />
         </Column>
       )}
-      <OverlayScrollArea style={{ flexGrow: 1, minHeight: 0 }}>
+      <OverlayScrollArea
+        showScrollIndicators
+        className={isCollapsed ? styles.collapsed : undefined}
+        style={{ flexGrow: 1, minHeight: 0 }}
+      >
         {websiteId ? (
           <WebsiteNav websiteId={websiteId} isCollapsed={isCollapsed} />
         ) : pathname.includes('/settings') ? (

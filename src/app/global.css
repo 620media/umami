@@ -1,17 +1,32 @@
 :root {
-  --font-family: var(--font-inter), sans-serif;
-  --primary: oklch(62.3% 0.214 259.815);
-  --primary-foreground: oklch(98.5% 0 0);
+  --zen-font-family: var(--font-inter), sans-serif;
+}
+
+/* Preserve the brand accent when Zen applies its light or dark theme tokens. */
+:root,
+[data-theme="light"],
+[data-theme="dark"],
+.dark {
+  --zen-primary: oklch(62.3% 0.214 259.815);
+  --zen-primary-fg: oklch(98.5% 0 0);
+}
+
+/* Zen's rem-based typography and spacing assume the browser's default root size. */
+html {
+  font-size: 100%;
 }
 
 html,
 body {
-  font-family: var(--font-family), sans-serif;
-  font-size: 14px;
-  color: var(--text-primary);
-  background-color: var(--surface-raised);
+  font-family: var(--zen-font-family), sans-serif;
+  color: var(--zen-fg);
+  background-color: var(--zen-surface-raised);
   width: 100%;
   min-height: 100vh;
+}
+
+body {
+  font-size: 0.875rem;
 }
 
 html[style*="padding-right"] {
@@ -29,11 +44,11 @@ textarea:is(:-webkit-autofill, :autofill):focus,
 select:is(:-webkit-autofill, :autofill),
 select:is(:-webkit-autofill, :autofill):hover,
 select:is(:-webkit-autofill, :autofill):focus {
-  color: var(--text-primary) !important;
-  caret-color: var(--text-primary);
-  box-shadow: 0 0 0 1000px var(--surface-base) inset !important;
-  -webkit-box-shadow: 0 0 0 1000px var(--surface-base) inset !important;
-  -webkit-text-fill-color: var(--text-primary) !important;
+  color: var(--zen-fg) !important;
+  caret-color: var(--zen-fg);
+  box-shadow: 0 0 0 1000px var(--zen-surface) inset !important;
+  -webkit-box-shadow: 0 0 0 1000px var(--zen-surface) inset !important;
+  -webkit-text-fill-color: var(--zen-fg) !important;
   transition:
     background-color 5000s ease-in-out 0s,
     color 5000s ease-in-out 0s;
@@ -141,13 +156,13 @@ span.text-4xl {
 }
 
 /* Panels (Pages / Sources / Environment / Location …): 520px -> 300px */
-div.bg-surface-base.py-6 {
+div.bg-surface.py-6 {
   min-height: 300px !important;
   padding-block: 0.9rem !important;
 }
 
 /* Grid rows wrapping those panels force 570px — let content decide */
-.grid[class*='zen-grid']:has(> .bg-surface-base) {
+.grid[class*='zen-grid']:has(> .bg-surface) {
   min-height: unset !important;
 }
 
@@ -164,4 +179,4 @@ body > .grid[class*='zen-grid'] > div:first-child [class*='gap-1'] { gap: 0.1rem
 span.text-4xl + * { font-size: 11px !important; }
 
 /* Metric panels: Rybbit-scale type */
-div.bg-surface-base.py-6 { font-size: 13px; }
+div.bg-surface.py-6 { font-size: 13px; }

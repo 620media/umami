@@ -5,6 +5,7 @@ import { List, type RowComponentProps } from 'react-window';
 import { AnimatedDiv } from '@/components/common/AnimatedDiv';
 import { Empty } from '@/components/common/Empty';
 import { useMessages, useMobile } from '@/components/hooks';
+import { useReducedMotion } from '@/components/hooks/useReducedMotion';
 import { formatLongNumber } from '@/lib/format';
 
 const ITEM_SIZE = 28;
@@ -43,6 +44,7 @@ export function ListTable({
 }: ListTableProps) {
   const { t, labels } = useMessages();
   const { isPhone } = useMobile();
+  const reducedMotion = useReducedMotion();
 
   const getRow = (row: ListData, index: number) => {
     const { label, count, percent } = row;
@@ -53,7 +55,7 @@ export function ListTable({
         label={renderLabel ? renderLabel(row, index) : (label ?? t(labels.unknown))}
         value={count}
         percent={percent}
-        animate={animate && !virtualize}
+        animate={animate && !virtualize && !reducedMotion}
         showPercentage={showPercentage}
         change={renderChange ? renderChange(row, index) : null}
         formatCount={formatCount}
@@ -150,7 +152,9 @@ const AnimatedRow = ({
       <Row alignItems="center" height="26px" justifyContent="flex-end" style={{ paddingRight: 4 }}>
         {change}
         <Text weight="bold" title={`${percent?.toFixed?.(0) ?? 0}%`}>
-          <AnimatedDiv title={String(value)}>{yText}</AnimatedDiv>
+          <AnimatedDiv title={String(value)}>
+            {animate ? yText : formatCount ? formatCount(y) : formatLongNumber(y)}
+          </AnimatedDiv>
         </Text>
       </Row>
     </Grid>
